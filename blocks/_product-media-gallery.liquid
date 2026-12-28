@@ -8,6 +8,8 @@
   section: section
 %}
 
+{% render 'product-media-label', product: closest.product, block_settings: block.settings %}
+
 {% schema %}
 {
   "name": "t:names.product_media",
@@ -275,6 +277,23 @@
       "id": "hide_variants",
       "default": false,
       "label": "t:settings.hide_unselected_variant_media"
+    },
+    {
+      "type": "header",
+      "content": "Photo label"
+    },
+    {
+      "type": "text",
+      "id": "photo_label",
+      "label": "Label text",
+      "default": "Subscribe and save money"
+    },
+    {
+      "type": "text",
+      "id": "photo_label_file",
+      "label": "Photo file name",
+      "info": "Labels any product photo whose file name contains this, on products with a subscription.",
+      "default": "SUBSCRIPTIONBOX"
     },
     {
       "type": "header",
