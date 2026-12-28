@@ -87,7 +87,7 @@
           </div>
         {% endfor %}
 
-        {% render 'hero-media-caption', content: section.settings.caption, color: section.settings.caption_color, background: section.settings.caption_background, font_size: section.settings.caption_size, font_weight: section.settings.caption_weight, border_radius: section.settings.caption_radius, padding_horizontal: section.settings.caption_padding_horizontal, padding_vertical: section.settings.caption_padding_vertical, left: section.settings.caption_left, top: section.settings.caption_top, z_index: section.settings.caption_z_index, max_width: section.settings.caption_max_width, alignment: section.settings.caption_alignment %}
+        {% render 'hero-media-caption', content: section.settings.caption, color: section.settings.caption_color, background: section.settings.caption_background, font_size: section.settings.caption_size, font_weight: section.settings.caption_weight, border_radius: section.settings.caption_radius, padding_horizontal: section.settings.caption_padding_horizontal, padding_vertical: section.settings.caption_padding_vertical, left: section.settings.caption_left, top: section.settings.caption_top, z_index: section.settings.caption_z_index, max_width: section.settings.caption_max_width, alignment: section.settings.caption_alignment, font: section.settings.caption_font, highlight_color: section.settings.caption_highlight_color %}
       </div>
     </div>
   </div>
@@ -267,14 +267,17 @@
     color: var(--hero-caption-color);
     border-radius: var(--hero-caption-radius);
     background: var(--hero-caption-background);
-    font-size: var(--hero-caption-size);
+    width: max-content;
+    font-family: var(--hero-caption-font, inherit);
+    font-size: min(var(--hero-caption-size), 2.2vw);
     font-weight: var(--hero-caption-weight);
-    line-height: 1.35;
+    line-height: 1.1;
     text-align: var(--hero-caption-align);
     box-shadow: 0 8px 24px rgb(0 0 0 / 8%);
   }
 
   .hero-composition__caption > * { margin: 0; }
+  .hero-composition__caption strong { display: block; color: var(--hero-caption-highlight, inherit); font-size: 1.25em; font-weight: inherit; }
 
   @keyframes hero-composition-float {
     from { transform: translateY(calc(var(--hero-float-distance) * -0.5)); }
@@ -297,6 +300,7 @@
     .hero-composition--mobile-center .hero-composition__buttons { justify-content: center; }
     .hero-composition--mobile-right .hero-composition__buttons { justify-content: flex-end; }
     .hero-composition__media-stage { max-width: 600px; }
+    .hero-composition__caption { font-size: min(var(--hero-caption-size), 4.4vw); }
     .hero-composition__media-object { top: var(--hero-object-top-mobile); left: var(--hero-object-left-mobile); width: var(--hero-object-width-mobile); }
   }
 
@@ -423,7 +427,9 @@
     { "type": "header", "content": "Caption" },
     { "type": "inline_richtext", "id": "caption", "label": "Caption", "default": "<strong>Three roasts.</strong> One neighborhood." },
     { "type": "color", "id": "caption_color", "label": "Text color", "default": "#173f35" },
+    { "type": "color", "id": "caption_highlight_color", "label": "Bold text color", "default": "#f4c542" },
     { "type": "color", "id": "caption_background", "label": "Background", "default": "#ffffff" },
+    { "type": "font_picker", "id": "caption_font", "label": "Font", "default": "rokkitt_n8" },
     { "type": "range", "id": "caption_size", "label": "Font size", "min": 10, "max": 24, "step": 1, "unit": "px", "default": 14 },
     { "type": "range", "id": "caption_weight", "label": "Font weight", "min": 300, "max": 800, "step": 100, "default": 500 },
     { "type": "range", "id": "caption_radius", "label": "Border radius", "min": 0, "max": 60, "step": 2, "unit": "px", "default": 30 },
