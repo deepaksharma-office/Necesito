@@ -17,10 +17,11 @@
   {%- for media in product.media -%}
     {%- if media.media_type == 'image' and media.preview_image.src contains label_file -%}
       {%- style -%}
-        /* Let the label sit below the photo. min-width keeps the two grid columns equal. */
+        /* Let the label sit right below the photo. min-width keeps the two grid columns equal. */
         .media-gallery__grid > .product-media-container:has(> .product-media[data-media-id='{{ media.id }}']) {
           overflow: visible;
           min-width: 0;
+          align-self: center;
         }
 
         .media-gallery__grid > .product-media-container:has(> .product-media[data-media-id='{{ media.id }}'])::after,
