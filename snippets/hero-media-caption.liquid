@@ -22,11 +22,19 @@
 {% enddoc %}
 
 {% if content != blank %}
-  {% if font != blank %}
-    {% style %}
+  {% style %}
+    {% if font != blank %}
       {{ font | font_face: font_display: "swap" }}
-    {% endstyle %}
-  {% endif %}
+    {% endif %}
+
+    /* Keep each line of the caption on one row on phones. */
+    @media (max-width: 749px) {
+      .hero-composition .hero-composition__caption {
+        padding-inline: min(var(--hero-caption-padding-inline), 5vw);
+        font-size: min(var(--hero-caption-size), 3.8vw);
+      }
+    }
+  {% endstyle %}
   <div
     class="hero-composition__caption"
     style="--hero-caption-color: {{ color }}; --hero-caption-background: {{ background }}; --hero-caption-size: {{ font_size }}px; --hero-caption-weight: {{ font_weight }}; --hero-caption-radius: {{ border_radius }}px; --hero-caption-padding-inline: {{ padding_horizontal }}px; --hero-caption-padding-block: {{ padding_vertical }}px; --hero-caption-left: {{ left }}%; --hero-caption-top: {{ top }}%; --hero-caption-z: {{ z_index }}; --hero-caption-max-width: {{ max_width }}px; --hero-caption-align: {{ alignment }}; --hero-caption-highlight: {{ highlight_color }};{% if font != blank %} --hero-caption-font: {{ font.family | replace: '"', '' }}, {{ font.fallback_families | replace: '"', '' }};{% endif %}"
