@@ -27,9 +27,10 @@
       {{ font | font_face: font_display: "swap" }}
     {% endif %}
 
-    /* Keep each line of the caption on one row on phones. */
+    /* On phones, keep each line of the caption on one row and clear of the floating images. */
     @media (max-width: 749px) {
       .hero-composition .hero-composition__caption {
+        margin-top: 14px;
         padding-inline: min(var(--hero-caption-padding-inline), 4vw);
         font-size: min(var(--hero-caption-size), 3.1vw);
       }
