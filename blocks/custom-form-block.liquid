@@ -155,8 +155,11 @@
               {% endif %}
               <div>
                 <strong>{{ gift_product.title | escape }}</strong>
-                <span>{{ gift_variant.price | money }}</span>
+                <span>{% if gift_variant.price == 0 and block.settings.gift_free_label != blank %}{{ block.settings.gift_free_label | escape }}{% else %}{{ gift_variant.price | money }}{% endif %}</span>
               </div>
+              {% if block.settings.gift_includes != blank %}
+                <section class="custom-purchase__gift-includes">{{ block.settings.gift_includes }}</section>
+              {% endif %}
             </div>
             <form class="custom-purchase__gift-form" ref="giftForm">
               <h2 id="gift-dialog-title-{{ block.id }}">{{ block.settings.gift_form_heading | escape }}</h2>
@@ -455,7 +458,7 @@
   .custom-purchase__gift-media img {
     width: 100%;
     height: auto;
-    max-height: 420px;
+    max-height: 320px;
     object-fit: contain;
   }
 
@@ -463,6 +466,22 @@
     display: flex;
     justify-content: space-between;
     gap: var(--gap-md);
+  }
+
+  .custom-purchase__gift-includes {
+    grid-column: 1 / -1;
+    font-size: var(--font-size--sm, 0.875rem);
+    line-height: 1.5;
+  }
+
+  .custom-purchase__gift-includes p {
+    margin: 0;
+  }
+
+  .custom-purchase__gift-includes ul {
+    margin: var(--margin-xs, 0.5rem) 0;
+    padding-inline-start: 1.25em;
+    list-style: disc;
   }
 
   .custom-purchase__gift-form {
@@ -658,6 +677,8 @@
     { "type": "text", "id": "gift_configured_label", "label": "t:custom_purchase.gift_configured_label", "default": "Gift details saved", "visible_if": "{{ block.settings.enable_gift }}" },
     { "type": "text", "id": "gift_edit_label", "label": "t:custom_purchase.gift_edit_label", "default": "Edit gift details", "visible_if": "{{ block.settings.enable_gift }}" },
     { "type": "text", "id": "gift_form_heading", "label": "t:custom_purchase.gift_form_heading", "default": "Gift details", "visible_if": "{{ block.settings.enable_gift }}" },
+    { "type": "text", "id": "gift_free_label", "label": "Label when the gift option is free", "default": "Free", "visible_if": "{{ block.settings.enable_gift }}" },
+    { "type": "richtext", "id": "gift_includes", "label": "What the gift option includes", "visible_if": "{{ block.settings.enable_gift }}" },
     { "type": "checkbox", "id": "enable_recipient", "label": "t:custom_purchase.enable_recipient", "default": true, "visible_if": "{{ block.settings.enable_gift }}" },
     { "type": "text", "id": "recipient_label", "label": "t:custom_purchase.recipient_label", "default": "To", "visible_if": "{{ block.settings.enable_gift and block.settings.enable_recipient }}" },
     { "type": "checkbox", "id": "recipient_required", "label": "t:custom_purchase.required", "default": false, "visible_if": "{{ block.settings.enable_gift and block.settings.enable_recipient }}" },
