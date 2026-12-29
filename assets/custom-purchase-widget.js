@@ -81,14 +81,16 @@ class CustomPurchaseWidget extends Component {
   }
 
   #findVariant(id) {
-    return this.#data.variants.find((variant) => String(variant.id) === String(id)) || this.#data.variants[0];
+    // Product events identify variants as "gid://shopify/ProductVariant/123"; the product JSON uses "123".
+    const key = String(id ?? '').split('/').pop().split('?')[0];
+    return this.#data.variants.find((variant) => String(variant.id) === key) || this.#variant || this.#data.variants[0];
   }
 
   #handleProductSelect = (event) => {
     event.promise
       ?.then(({ variant, detail }) => {
         queueMicrotask(() => {
-          const variantId = variant?.id || detail?.resource?.id || this.#form?.querySelector('input[name="id"]')?.value;
+          const variantId = detail?.resource?.id || variant?.id || this.#form?.querySelector('input[name="id"]')?.value;
           this.#variant = this.#findVariant(variantId);
           this.#syncVariant();
         });
