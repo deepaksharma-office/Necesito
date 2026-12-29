@@ -230,7 +230,7 @@
         "text": {
           "type": "text",
           "settings": {
-            "text": "<p>Local delivery is available exclusively within The Place at Corkscrew. Eligible addresses will see local delivery at checkout.</p>",
+            "text": "<p>Local delivery is available exclusively within The Place at Corkscrew. Eligible addresses will see local delivery at checkout.</p><p>All orders going outside the community ship by United States Postal Service. You'll see the cost at checkout before you pay.</p>",
             "color": "#f9f5e9",
             "size": 16,
             "max_width": 440,
