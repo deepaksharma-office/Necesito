@@ -31,6 +31,16 @@
 
 {% render 'collection-wrapper-styles' %}
 
+{% comment %} The bundle collection holds a single product, so show it centered instead of in the first grid column {% endcomment %}
+{% if template.suffix == 'bundle' and collection.all_products_count == 1 %}
+  {% style %}
+    .product-grid--{{ section.id }}.product-grid--grid {
+      grid-template-columns: minmax(0, 420px);
+      justify-content: center;
+    }
+  {% endstyle %}
+{% endif %}
+
 <div
   class="section-background{% if section.settings.background_color != blank %} color-custom-{{ section.id }}{% endif %}"
 ></div>
