@@ -9,7 +9,6 @@
   assign product_form_id = 'CustomPurchase-ProductForm-' | append: section.id | append: '-' | append: block.id
   assign gift_product = block.settings.gift_product
   assign gift_variant = gift_product.selected_or_first_available_variant
-  assign initial_selling_plan = main_variant.selling_plan_allocations.first
   assign has_selling_plans = false
   if main_product.selling_plan_groups.size > 0
     assign has_selling_plans = true
@@ -63,14 +62,14 @@
       <fieldset class="custom-purchase__section custom-purchase__modes">
         <legend class="visually-hidden">{{ block.settings.purchase_options_label | escape }}</legend>
         <label class="custom-purchase__mode">
-          <input type="radio" name="custom-purchase-mode-{{ block.id }}" value="subscription" {% if has_initial_selling_plans %}checked{% else %}disabled{% endif %} ref="modeInputs[]">
+          <input type="radio" name="custom-purchase-mode-{{ block.id }}" value="subscription" {% unless has_initial_selling_plans %}disabled{% endunless %} ref="modeInputs[]">
           <span>
             <strong>{{ block.settings.subscribe_label | escape }}</strong>
             <small ref="saveUpTo"></small>
           </span>
         </label>
         <label class="custom-purchase__mode">
-          <input type="radio" name="custom-purchase-mode-{{ block.id }}" value="one-time" {% unless has_initial_selling_plans %}checked{% endunless %} ref="modeInputs[]">
+          <input type="radio" name="custom-purchase-mode-{{ block.id }}" value="one-time" checked ref="modeInputs[]">
           <span>
             <strong>{{ block.settings.one_time_label | escape }}</strong>
             <small>{{ block.settings.no_subscription_label | escape }}</small>
@@ -79,7 +78,7 @@
       </fieldset>
     {% endif %}
 
-    <section class="custom-purchase__section" ref="subscriptionPanel" {% unless has_initial_selling_plans %}hidden{% endunless %}>
+    <section class="custom-purchase__section" ref="subscriptionPanel" hidden>
       <fieldset>
         <legend>{{ block.settings.quantity_label | escape }}</legend>
         <div class="custom-purchase__quantity-cards" ref="subscriptionQuantities">
@@ -113,7 +112,7 @@
       </fieldset>
     </section>
 
-    <section class="custom-purchase__section" ref="oneTimePanel" {% if has_initial_selling_plans %}hidden{% endif %}>
+    <section class="custom-purchase__section" ref="oneTimePanel">
       <span class="custom-purchase__label">{{ 'products.product.quantity' | t }}</span>
       <div class="custom-purchase__stepper">
         <button type="button" aria-label="{{ 'accessibility.decrease_quantity' | t }}" ref="decreaseButton">
@@ -196,8 +195,8 @@
       type="hidden"
       name="selling_plan"
       form="{{ product_form_id }}"
-      value="{{ initial_selling_plan.selling_plan.id }}"
-      {% unless initial_selling_plan %}disabled{% endunless %}
+      value=""
+      disabled
       ref="sellingPlanInput"
     >
 

@@ -45,7 +45,7 @@ class CustomPurchaseWidget extends Component {
     }
 
     this.#variant = this.#findVariant(this.dataset.initialVariantId);
-    this.#mode = this.#variant?.allocations.length > 0 ? 'subscription' : 'one-time';
+    this.#mode = 'one-time';
 
     const productForm = form.closest('product-form-component');
     productForm?.classList.add('custom-purchase-native-form');
