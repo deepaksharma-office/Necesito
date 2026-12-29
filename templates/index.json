@@ -86,8 +86,8 @@
           "settings": {
             "object_name": "Left product",
             "role": "product",
-            "image": "shopify://shop_images/Morning_Blend_Coffee_Pouch.png",
-            "alt_text": "Morning Blend",
+            "image": "shopify://shop_images/the_reserve.png",
+            "alt_text": "The Reserve",
             "circle_color": "#dce8d3",
             "left": 28,
             "top": 61,
@@ -109,8 +109,8 @@
           "settings": {
             "object_name": "Center product",
             "role": "product",
-            "image": "shopify://shop_images/the_reserve.png",
-            "alt_text": "The Reserve",
+            "image": "shopify://shop_images/Morning_Blend_Coffee_Pouch.png",
+            "alt_text": "Morning Blend",
             "circle_color": "#dce8d3",
             "left": 50,
             "top": 48,
