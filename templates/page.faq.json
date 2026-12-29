@@ -174,7 +174,7 @@
           "type": "faq",
           "settings": {
             "question": "How can I cancel my coffee subscription?",
-            "answer": "<p>You can easily manage or cancel your coffee subscription anytime through your account. Simply log in to your account, visit your profile page, and click <strong>Manage Subscription</strong>. From there, select your active coffee subscription and follow the instructions to cancel it.</p><p>If you need any assistance, please contact our support team, and we’ll be happy to help!</p>",
+            "answer": "<p>You can cancel anytime, with no minimum number of orders. Go to <a href=\"/apps/subscriptions\">Manage your subscription</a>, enter the email you ordered with, and we'll send you a private link. Open your subscription and choose cancel. You'll get an email confirming it.</p><p>You can also sign in to your account, open <strong>Profile</strong>, and click <strong>Manage Subscription</strong>. Need help? Email <a href=\"mailto:hello@necesitocoffee.com\">hello@necesitocoffee.com</a> or call <a href=\"tel:+12392180339\">239-218-0339</a>.</p>",
             "open_by_default": false
           }
         }
