@@ -111,6 +111,9 @@
         {% if section.settings.show_privacy and shop.privacy_policy.url != blank -%}
           <a href="{{ shop.privacy_policy.url }}">{{ section.settings.privacy_label | escape }}</a>
         {%- endif %}
+        {% if section.settings.show_shipping and shop.shipping_policy.url != blank -%}
+          <a href="{{ shop.shipping_policy.url }}">{{ section.settings.shipping_label | escape }}</a>
+        {%- endif %}
         {% if section.settings.show_terms and shop.terms_of_service.url != blank -%}
           <a href="{{ shop.terms_of_service.url }}">{{ section.settings.terms_label | escape }}</a>
         {%- endif %}
@@ -177,6 +180,14 @@
       "label": "Privacy policy label",
       "default": "Privacy policy",
       "visible_if": "{{ section.settings.show_privacy }}"
+    },
+    { "type": "checkbox", "id": "show_shipping", "label": "Show shipping policy", "default": true },
+    {
+      "type": "text",
+      "id": "shipping_label",
+      "label": "Shipping policy label",
+      "default": "Shipping policy",
+      "visible_if": "{{ section.settings.show_shipping }}"
     },
     { "type": "checkbox", "id": "show_terms", "label": "Show terms", "default": true },
     {
