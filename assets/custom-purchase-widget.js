@@ -61,7 +61,8 @@ class CustomPurchaseWidget extends Component {
     this.refs.giftRemoveButton?.addEventListener('click', this.#removeGift, { signal });
     this.refs.giftRetryButton?.addEventListener('click', this.#retryGift, { signal });
     this.refs.giftMessage?.addEventListener('input', this.#updateGiftMessageCount, { signal });
-    form?.addEventListener('submit', this.#handleSubmit, { signal });
+    // The theme handles submit on document (capture), so this must run on window to go first.
+    window.addEventListener('submit', this.#handleSubmit, { signal, capture: true });
     this.closest('.shopify-section')?.addEventListener(StandardEvents.productSelect, this.#handleProductSelect, { signal });
     productForm?.addEventListener(StandardEvents.cartLinesUpdate, this.#handleCartComplete, { signal });
     productForm?.addEventListener(StandardEvents.cartError, this.#handleCartError, { signal });
@@ -273,6 +274,7 @@ class CustomPurchaseWidget extends Component {
   }
 
   #handleSubmit = (event) => {
+    if (event.target !== this.#form) return;
     if (this.#awaitingMainAdd) {
       event.preventDefault();
       event.stopPropagation();
@@ -294,11 +296,7 @@ class CustomPurchaseWidget extends Component {
     this.refs.submitButton.disabled = true;
     this.refs.submitButton.setAttribute('aria-busy', 'true');
 
-    if (this.#gift.configured) {
-      event.preventDefault();
-      event.stopPropagation();
-      void this.#addMainAndGiftProducts();
-    }
+    this.#syncGiftInputs()
   };
 
   #handleCartComplete = (event) => {
@@ -415,86 +413,27 @@ class CustomPurchaseWidget extends Component {
     if (this.refs.giftMessageCount) this.refs.giftMessageCount.textContent = String(this.refs.giftMessage?.value.length || 0);
   };
 
-  async #addMainAndGiftProducts() {
-    const giftVariantId = this.dataset.giftVariantId;
-    if (!this.#variant || !giftVariantId || this.dataset.giftAvailable !== 'true') {
-      this.#showError(this.#giftPartialErrorLabel);
-      this.#awaitingMainAdd = false;
-      this.#restoreButton();
-      return;
-    }
+  // Puts the gift details on the coffee line as hidden fields of the main product form, so one add carries both.
+  #syncGiftInputs() {
+    if (!this.#form) return;
+    this.querySelectorAll('input[data-gift-property]').forEach((input) => input.remove());
+    if (!this.#gift.configured) return;
 
-    const mainItem = {
-      id: Number(this.#variant.id),
-      quantity: this.#quantity,
+    const properties = {
+      Gift: 'Signature box and handwritten card',
+      From: this.#gift.from,
+      To: this.#gift.to,
+      'Gift Message': this.#gift.message,
     };
-    if (this.#mode === 'subscription' && this.#sellingPlanId) {
-      mainItem.selling_plan = Number(this.#sellingPlanId);
-    }
-
-    // Gift details travel on the coffee line itself, so they cannot be separated from it before checkout.
-    const giftProperties = { Gift: 'Signature box and handwritten card' };
-    if (this.#gift.from) giftProperties.From = this.#gift.from;
-    if (this.#gift.to) giftProperties.To = this.#gift.to;
-    if (this.#gift.message) giftProperties['Gift Message'] = this.#gift.message;
-
-    const items = [{ ...mainItem, properties: giftProperties }];
-    const sectionIds = Array.from(document.querySelectorAll('cart-items-component'))
-      .map((item) => item instanceof HTMLElement ? item.dataset.sectionId : '')
-      .filter(Boolean);
-    const deferredEventPromise = CartLinesUpdateEvent.createPromise();
-
-    this.dispatchEvent(new CartLinesUpdateEvent({
-      action: 'add',
-      context: 'product',
-      lines: items.map((item) => ({ merchandiseId: String(item.id), quantity: item.quantity })),
-      promise: deferredEventPromise.promise,
-    }));
-
-    try {
-      const response = await fetch(Theme.routes.cart_add_url, {
-        method: 'POST',
-        headers: {
-          'Content-Type': 'application/json',
-          Accept: 'application/json',
-        },
-        credentials: 'same-origin',
-        body: JSON.stringify({ items, sections: sectionIds.join(',') }),
-      });
-      const result = await response.json();
-      if (!response.ok || result.status) {
-        throw new Error(result.description || result.message || this.#cartErrorLabel);
-      }
-
-      const cartResponse = await fetch(`${Theme.routes.cart_url}.json`, {
-        headers: { Accept: 'application/json' },
-        credentials: 'same-origin',
-      });
-      if (!cartResponse.ok) throw new Error(this.#cartErrorLabel);
-      const cart = await cartResponse.json();
-
-      deferredEventPromise.resolve({
-        cart: CartLinesUpdateEvent.createCartFromAjaxResponse(cart),
-        detail: {
-          items: cart.items,
-          itemCount: this.#quantity,
-          sections: result.sections,
-          source: 'custom-purchase-widget',
-          didError: false,
-        },
-      });
-      this.#giftLineToken = '';
-      this.#showError('');
-    } catch (error) {
-      deferredEventPromise.reject(error);
-      this.#showError(error?.message || this.#cartErrorLabel);
-      this.dispatchEvent(new CartErrorEvent({
-        error: error?.message || this.#cartErrorLabel,
-        code: 'INVALID',
-      }));
-    } finally {
-      this.#awaitingMainAdd = false;
-      this.#restoreButton();
+    for (const [name, value] of Object.entries(properties)) {
+      if (!value) continue;
+      const input = document.createElement('input');
+      input.type = 'hidden';
+      input.name = `properties[${name}]`;
+      input.value = value;
+      input.dataset.giftProperty = '';
+      input.setAttribute('form', this.dataset.productFormId || '');
+      this.append(input);
     }
   }
 
