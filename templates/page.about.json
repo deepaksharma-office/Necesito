@@ -56,6 +56,7 @@
               "type": "image",
               "name": "t:names.image",
               "settings": {
+                "image": "shopify://shop_images/Sunlit_coffee_still_life_with_community_pouch-1.png",
                 "link": "",
                 "image_ratio": "adapt",
                 "width": "fill",
@@ -79,6 +80,7 @@
               "type": "image",
               "name": "t:names.image",
               "settings": {
+                "image": "shopify://shop_images/Black_Morning_Blend_Patio_Still_Life-3.png",
                 "link": "",
                 "image_ratio": "adapt",
                 "width": "fill",

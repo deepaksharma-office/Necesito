@@ -56,7 +56,7 @@
             "primary_background": "#124d3b",
             "primary_color": "#ffffff",
             "secondary_label": "How delivery works",
-            "secondary_link": "shopify://pages/local-delivery",
+            "secondary_link": "#how-delivery-works",
             "secondary_color": "#174c3b",
             "size": 15,
             "radius": 4,

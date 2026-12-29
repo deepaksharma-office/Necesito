@@ -108,11 +108,11 @@
         </div>
       {% endif %}
       <div class="site-footer__legal-links">
-        {% if section.settings.show_privacy and shop.policies.privacy_policy.url != blank -%}
-          <a href="{{ shop.policies.privacy_policy.url }}">{{ section.settings.privacy_label | escape }}</a>
+        {% if section.settings.show_privacy and shop.privacy_policy.url != blank -%}
+          <a href="{{ shop.privacy_policy.url }}">{{ section.settings.privacy_label | escape }}</a>
         {%- endif %}
-        {% if section.settings.show_terms and shop.policies.terms_of_service.url != blank -%}
-          <a href="{{ shop.policies.terms_of_service.url }}">{{ section.settings.terms_label | escape }}</a>
+        {% if section.settings.show_terms and shop.terms_of_service.url != blank -%}
+          <a href="{{ shop.terms_of_service.url }}">{{ section.settings.terms_label | escape }}</a>
         {%- endif %}
       </div>
     </div>

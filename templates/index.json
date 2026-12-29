@@ -848,7 +848,7 @@
           "type": "information_card",
           "settings": {
             "icon": "clock",
-            "heading": "Scheduled Closures.",
+            "heading": "Scheduled closures",
             "description": "<p>Online-only. Find the latest updates.</p>",
             "url": "shopify://pages/local-events",
             "open_in_new_tab": false
@@ -1031,7 +1031,7 @@
           "type": "instagram_image",
           "settings": {
             "image": "shopify://shop_images/Iced_Coffee_in_a_Tropical_Garden-2.png",
-            "alt_text": "",
+            "alt_text": "Woman enjoying iced coffee in a tropical garden with a bag of Necesito coffee",
             "url": "",
             "link_label": "",
             "open_in_new_tab": true
@@ -1041,7 +1041,7 @@
           "type": "instagram_image",
           "settings": {
             "image": "shopify://shop_images/91-Original-editorial-artwork.png",
-            "alt_text": "",
+            "alt_text": "Roasted coffee beans spilling from a wooden scoop",
             "url": "",
             "link_label": "",
             "open_in_new_tab": true
@@ -1051,7 +1051,7 @@
           "type": "instagram_image",
           "settings": {
             "image": "shopify://shop_images/Black_Morning_Blend_Patio_Still_Life-3.png",
-            "alt_text": "",
+            "alt_text": "Necesito Morning Blend bag beside a mug of coffee on a patio table",
             "url": "",
             "link_label": "",
             "open_in_new_tab": true
@@ -1061,7 +1061,7 @@
           "type": "instagram_image",
           "settings": {
             "image": "shopify://shop_images/Sunlit_coffee_still_life_with_community_pouch-1.png",
-            "alt_text": "",
+            "alt_text": "The Community coffee bag beside a pour-over carafe and a cup of coffee",
             "url": "",
             "link_label": "",
             "open_in_new_tab": true
