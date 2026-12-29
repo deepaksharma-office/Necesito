@@ -432,20 +432,13 @@ class CustomPurchaseWidget extends Component {
       mainItem.selling_plan = Number(this.#sellingPlanId);
     }
 
-    const giftProperties = {};
+    // Gift details travel on the coffee line itself, so they cannot be separated from it before checkout.
+    const giftProperties = { Gift: 'Signature box and handwritten card' };
     if (this.#gift.from) giftProperties.From = this.#gift.from;
     if (this.#gift.to) giftProperties.To = this.#gift.to;
     if (this.#gift.message) giftProperties['Gift Message'] = this.#gift.message;
-    giftProperties['_Gift Reference'] = this.#giftLineToken || crypto.randomUUID();
 
-    const items = [
-      mainItem,
-      {
-        id: Number(giftVariantId),
-        quantity: 1,
-        properties: giftProperties,
-      },
-    ];
+    const items = [{ ...mainItem, properties: giftProperties }];
     const sectionIds = Array.from(document.querySelectorAll('cart-items-component'))
       .map((item) => item instanceof HTMLElement ? item.dataset.sectionId : '')
       .filter(Boolean);
@@ -484,7 +477,7 @@ class CustomPurchaseWidget extends Component {
         cart: CartLinesUpdateEvent.createCartFromAjaxResponse(cart),
         detail: {
           items: cart.items,
-          itemCount: this.#quantity + 1,
+          itemCount: this.#quantity,
           sections: result.sections,
           source: 'custom-purchase-widget',
           didError: false,
