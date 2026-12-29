@@ -106,7 +106,7 @@
           "type": "faq",
           "settings": {
             "question": "Do you offer free local delivery?",
-            "answer": "<p>Yes. We offer FREE local delivery to eligible addresses within our designated neighborhood delivery area.</p>",
+            "answer": "<p>Yes. We deliver free to homes inside The Place at Corkscrew.</p>",
             "open_by_default": false
           }
         },
@@ -114,7 +114,7 @@
           "type": "faq",
           "settings": {
             "question": "When will my coffee be delivered?",
-            "answer": "<p>Eligible local orders are typically delivered within 1–2 business days.</p>",
+            "answer": "<p>Local orders are delivered within 24–48 hours. Other orders are handed to USPS within 24–48 hours, plus transit time.</p>",
             "open_by_default": false
           }
         },
@@ -122,7 +122,7 @@
           "type": "faq",
           "settings": {
             "question": "How do I know if my address qualifies for local delivery?",
-            "answer": "<p>Simply enter your delivery address during checkout. Our website will automatically determine whether your address is within our current local delivery area.</p>",
+            "answer": "<p>Only homes inside The Place at Corkscrew qualify. Enter your address at checkout to see your options.</p>",
             "open_by_default": false
           }
         },
@@ -130,7 +130,7 @@
           "type": "faq",
           "settings": {
             "question": "What happens if I live outside the local delivery area?",
-            "answer": "<p>Your coffee will be happily shipped to your address via USPS, UPS, or another shipping service.</p>",
+            "answer": "<p>We'll ship your coffee by USPS. You'll see the cost at checkout.</p>",
             "open_by_default": false
           }
         },
